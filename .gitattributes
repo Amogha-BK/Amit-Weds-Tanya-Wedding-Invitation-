@@ -21,6 +21,7 @@
 /src/assets/*.png    -filter -diff -merge -text
 /src/assets/*.jpg    -filter -diff -merge -text
 /src/assets/*.webp   -filter -diff -merge -text
+/public/wedding-share-cover.jpg -filter -diff -merge -text
 
 # ---------------------------------------------------------------------------
 # Video

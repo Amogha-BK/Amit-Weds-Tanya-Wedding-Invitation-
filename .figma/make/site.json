@@ -1,0 +1,11 @@
+{
+  "title": "Amit & Taniya | Wedding Invitation",
+  "description": "Join Amit and Taniya for their wedding on 28–29 January 2027 at The Citi Residenci Hotel, Banskopa, Durgapur.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

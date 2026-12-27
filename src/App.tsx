@@ -6,7 +6,6 @@ import ScratchCard from './components/ScratchCard'
 import Countdown from './components/Countdown'
 import Reveal from './components/Reveal'
 import Celebration from './components/Celebration'
-import WhatsAppRsvp from './components/WhatsAppRsvp'
 import {
   ClocheIcon,
   Corners,
@@ -607,9 +606,6 @@ function Invitation() {
 
   useEffect(() => {
     document.documentElement.style.overflow = cover === 'open' ? '' : 'hidden'
-    if (cover === 'open' && window.location.hash === '#rsvp') {
-      document.getElementById('rsvp')?.scrollIntoView()
-    }
   }, [cover])
 
   const open = () => {
@@ -641,17 +637,6 @@ function Invitation() {
         <Meals />
         <Venue />
         <Message />
-        <Section id="rsvp" tone="champagne">
-          <div className="mx-auto max-w-xl">
-            <Reveal>
-              <SectionHeader title="RSVP & Wishes" />
-              <div className="frame relative mt-8 px-6 py-8 sm:px-10">
-                <Corners />
-                <WhatsAppRsvp functions={DAYS.flatMap(({ events }) => events.map(({ title }) => title.split(' – ')[0]))} />
-              </div>
-            </Reveal>
-          </div>
-        </Section>
       </main>
       <Footer />
       {cover === 'open' && <MusicPlayer audioRef={audioRef} playing={playing} />}

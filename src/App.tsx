@@ -26,6 +26,12 @@ import couplePhoto from './assets/gallery-portrait.webp'
 import weddingSong from './assets/aaj-sajeya.mp3'
 
 const MAPS_URL = 'https://www.google.com/maps/dir/?api=1&destination=The%20Citi%20Residenci%20Hotel%2C%20Banskopa'
+const GOOGLE_CALENDAR_URL = `https://calendar.google.com/calendar/render?${new URLSearchParams({
+  action: 'TEMPLATE',
+  text: "Amit & Taniya's Wedding",
+  dates: '20270128/20270130',
+  location: 'The Citi Residenci Hotel, Banskopa',
+})}`
 
 function Section({ id, tone, compact = false, children }: { id: string; tone: 'ivory' | 'champagne'; compact?: boolean; children: ReactNode }) {
   return (
@@ -90,6 +96,8 @@ function Blessing() {
 function Wedding() {
   const [revealed, setRevealed] = useState(false)
   const [touched, setTouched] = useState(false)
+  const usesAppleCalendar = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
   return (
     <Section id="wedding" tone="champagne">
       <div className="mx-auto max-w-3xl text-center">
@@ -172,8 +180,9 @@ function Wedding() {
           </p>
           {revealed && (
             <a
-              href={`${import.meta.env.BASE_URL}amit-taniya-wedding.ics`}
-              download
+              href={usesAppleCalendar ? `${import.meta.env.BASE_URL}amit-taniya-wedding.ics` : GOOGLE_CALENDAR_URL}
+              target={usesAppleCalendar ? undefined : '_blank'}
+              rel={usesAppleCalendar ? undefined : 'noopener noreferrer'}
               className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-gold-line bg-ivory px-3 font-label text-[0.62rem] text-rosewood"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4" aria-hidden="true">

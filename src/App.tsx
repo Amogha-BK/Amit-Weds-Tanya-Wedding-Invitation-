@@ -32,6 +32,7 @@ const GOOGLE_CALENDAR_URL = `https://calendar.google.com/calendar/render?${new U
   dates: '20270128/20270130',
   location: 'The Citi Residenci Hotel, Banskopa',
 })}`
+const APPLE_CALENDAR_URL = `${import.meta.env.BASE_URL}amit-taniya-wedding.ics`
 
 function Section({ id, tone, compact = false, children }: { id: string; tone: 'ivory' | 'champagne'; compact?: boolean; children: ReactNode }) {
   return (
@@ -179,18 +180,34 @@ function Wedding() {
             ✦ Save the Date ✦
           </p>
           {revealed && (
-            <a
-              href={usesAppleCalendar ? `${import.meta.env.BASE_URL}amit-taniya-wedding.ics` : GOOGLE_CALENDAR_URL}
-              target={usesAppleCalendar ? undefined : '_blank'}
-              rel={usesAppleCalendar ? undefined : 'noopener noreferrer'}
-              className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-gold-line bg-ivory px-3 font-label text-[0.62rem] text-rosewood"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" />
-              </svg>
-              Add to calendar
-            </a>
+            <div className="mt-3">
+              <a
+                href={usesAppleCalendar ? APPLE_CALENDAR_URL : GOOGLE_CALENDAR_URL}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gold-line bg-ivory px-4 font-label text-xs text-rosewood"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" />
+                </svg>
+                {usesAppleCalendar ? 'Add to Apple Calendar' : 'Add to Google Calendar'}
+              </a>
+              <div className="mt-1 flex flex-wrap justify-center gap-x-4 text-xs text-rosewood">
+                <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={usesAppleCalendar ? GOOGLE_CALENDAR_URL : APPLE_CALENDAR_URL}>
+                  {usesAppleCalendar ? 'Google Calendar' : 'Apple Calendar'}
+                </a>
+                {usesAppleCalendar && (
+                  <a
+                    className="inline-flex min-h-11 items-center underline underline-offset-4"
+                    href={new URL(APPLE_CALENDAR_URL, window.location.href).href.replace(/^https?:/, 'webcal:')}
+                  >
+                    Subscribe in Apple Calendar
+                  </a>
+                )}
+              </div>
+              {usesAppleCalendar && (
+                <p className="text-xs text-espresso/80">If the event doesn’t open, try this invitation in Safari.</p>
+              )}
+            </div>
           )}
         </Reveal>
 
